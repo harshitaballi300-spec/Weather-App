@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Modern Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="header">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search city..." autocomplete="off">
+                <button id="location-btn" class="location-btn" aria-label="Use current location">
+                    <i class="fas fa-location-crosshairs"></i>
+                </button>
+            </div>
+            <div class="location-header mt-2">
+                <h1 id="city-name" class="city-name">Loading...</h1>
+                <p id="current-date" class="date-text"></p>
+            </div>
+        </header>
+
+        <!-- Main Weather Area -->
+        <main class="main-content">
+            <!-- Loading Overlay -->
+            <div id="loading-overlay" class="loading-overlay">
+                <div class="spinner"></div>
+                <p>Fetching weather...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="error-text">Failed to load weather data.</p>
+                <button id="retry-btn" class="btn-primary">Retry</button>
+            </div>
+
+            <div id="weather-content" class="weather-content hidden">
+                <!-- Current Weather Card -->
+                <section class="current-weather glass-card">
+                    <div class="weather-main-info">
+                        <img id="weather-icon-main" class="weather-icon-large" src="" alt="Weather Icon" loading="lazy">
+                        <div class="temp-container">
+                            <span id="temperature" class="temperature">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <p id="weather-description" class="weather-desc">--</p>
+                    </div>
+                    <div class="aqi-badge-container">
+                        <span id="aqi-badge-top" class="aqi-badge">AQI: --</span>
+                    </div>
+                </section>
+
+                <!-- Hourly Forecast -->
+                <section class="hourly-forecast mt-3">
+                    <div class="section-header">
+                        <h2>Today</h2>
+                    </div>
+                    <div class="hourly-scroll glass-card" id="hourly-container">
+                        <!-- Filled dynamically -->
+                    </div>
+                </section>
+
+                <!-- Daily Forecast Preview (3 Days) -->
+                <section class="daily-forecast mt-3 glass-card">
+                    <div class="section-header">
+                        <h2>Forecast</h2>
+                        <button id="btn-5day" class="btn-text">5-Day <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="forecast-list" id="forecast-preview">
+                        <!-- Filled dynamically -->
+                    </div>
+                </section>
+
+                <!-- Details Grid -->
+                <section class="weather-details mt-3">
+                    <h2>Details</h2>
+                    <div class="details-grid">
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-temperature-half detail-icon text-orange"></i>
+                            <span class="detail-label">Real Feel</span>
+                            <span id="feels-like" class="detail-value">--°</span>
+                        </div>
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-droplet detail-icon text-blue"></i>
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-wind detail-icon text-teal"></i>
+                            <span class="detail-label">Wind</span>
+                            <span id="wind-speed" class="detail-value">-- km/h</span>
+                        </div>
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-umbrella detail-icon text-blue"></i>
+                            <span class="detail-label">Rain Chance</span>
+                            <span id="rain-chance" class="detail-value">--%</span>
+                        </div>
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-sun detail-icon text-yellow"></i>
+                            <span class="detail-label">UV Index</span>
+                            <span id="uv-index" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-card glass-card">
+                            <i class="fas fa-gauge-high detail-icon text-purple"></i>
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value">-- hPa</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sun Path -->
+                <section class="sun-path mt-3 glass-card">
+                    <h2>Sunrise & Sunset</h2>
+                    <div class="sun-times">
+                        <div class="sun-time">
+                            <i class="fas fa-arrow-up text-orange"></i>
+                            <div class="time-details">
+                                <span class="time-label">Sunrise</span>
+                                <span id="sunrise-time" class="time-value">--:--</span>
+                            </div>
+                        </div>
+                        <div class="sun-time">
+                            <i class="fas fa-arrow-down text-orange"></i>
+                            <div class="time-details">
+                                <span class="time-label">Sunset</span>
+                                <span id="sunset-time" class="time-value">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Air Quality -->
+                <section class="air-quality mt-3 glass-card">
+                    <div class="section-header">
+                        <h2>Air Quality</h2>
+                        <i class="fas fa-leaf text-green"></i>
+                    </div>
+                    <div class="aqi-display">
+                        <div class="aqi-score" id="aqi-index">--</div>
+                        <div class="aqi-info">
+                            <div class="aqi-status" id="aqi-status">--</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <footer class="footer mt-4">
+                <p>Weather data provided by API</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
