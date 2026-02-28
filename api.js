@@ -1,6 +1,6 @@
 // API Configuration
 const API_KEY = "b903926f959e5d14ac351c006ea485eb";
-const BASE_URL = "http://api.weatherstack.com";
+const BASE_URL = "https://api.weatherstack.com";
 
 class WeatherAPI {
   static async getWeatherByCity(city) {
@@ -78,3 +78,4 @@ const getWeatherIcon = (condition) => {
     default: return 'https://openweathermap.org/img/wn/02d@4x.png';
   }
 }
+
